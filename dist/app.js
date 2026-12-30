@@ -351,4 +351,27 @@ document.addEventListener('keydown',e=>{
 })
 render()
 setInterval(tick,1000)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>warn('Offline setup failed. Reopen this page online to retry.'))
+if ('serviceWorker' in navigator) {
+  const worker = navigator.serviceWorker
+  let controlled = !!worker.controller
+  worker.addEventListener('controllerchange', () => {
+    // Only refresh an idle dashboard. Other screens pick up the release on the next launch.
+    if (controlled && page === 'home' && !state.draft && !sheet.open && $('#warning').hidden) {
+      location.reload()
+    }
+    controlled = true
+  })
+  worker.register('./sw.js', {updateViaCache: 'none'}).then(registration => {
+    let lastCheck = Date.now()
+    const checkForUpdate = () => {
+      if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 15 * 60 * 1000) return
+      lastCheck = Date.now()
+      // A weak gym connection should leave the last working cache intact.
+      registration.update().catch(() => {})
+    }
+    document.addEventListener('visibilitychange', checkForUpdate)
+    window.addEventListener('online', checkForUpdate)
+  }).catch(() => {
+    if (!worker.controller) warn('Offline setup failed. Reopen this page online to retry.')
+  })
+}

@@ -1,6 +1,6 @@
-// Bump when shipping new assets. New versions replace this one after existing tabs close.
+// The Pages workflow stamps the deployed copy with the commit ID.
 const prefix = 'ironledger-' + self.registration.scope + '-'
-const version = prefix + '3'
+const version = prefix + 'local-v4'
 const assets = [
   './', './index.html', './manifest.webmanifest', './style.css', './progress.css',
   './app.js', './ui.js', './data.js', './home.js', './workout.js', './forms.js', './progress.js',
@@ -9,8 +9,11 @@ const assets = [
 ]
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll(assets.map(path => new Request(path, {cache:'reload'})))))
+  event.waitUntil((async () => {
+    const cache = await caches.open(version)
+    await cache.addAll(assets.map(path => new Request(path, {cache:'reload'})))
+    await self.skipWaiting()
+  })())
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

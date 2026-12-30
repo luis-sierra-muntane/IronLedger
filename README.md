@@ -1,5 +1,7 @@
 # IronLedger
 
+[Open IronLedger](https://luis-sierra-muntane.github.io/IronLedger/) · [Deployment status](https://github.com/luis-sierra-muntane/IronLedger/actions/workflows/pages.yml)
+
 An installable, offline training log for lifting, sports and body weight. It runs entirely in a browser, with no account, build step, remote database or subscription. The static app is in [dist](dist).
 
 ## Get through a session
@@ -10,23 +12,19 @@ An installable, offline training log for lifting, sports and body weight. It run
 4. Use **Finish** to review the date, duration and notes. You can save a routine at the same time. Set edits automatically save to a local draft. If you close the app, tap **Resume workout**.
 5. Use **Log sport** to track activities by name, time and notes. Use **Log weight** for a daily weigh-in. Saving twice for a date updates that day's weight.
 
-**History** lets you edit, delete or repeat a session. Tap a calendar day on Today to filter the log by date. **Progress** shows lift records and set history, body-weight trends and eight weeks of activity. Tap a point or bar to see its value.
+**History** lets you edit, delete or repeat a session. Tap a calendar day on Today to filter the log by date. **Progress** shows lift records and set history, body-weight trends and eight weeks of activity. Tap a point or bar to see its value. Each lift has three records. They show the heaviest weight, most completed sets in one workout and highest session volume. Two workouts on the same day count separately for the sets record.
 
 Weeks start on Monday. Multiple sessions on a day count as one active day. Weigh-ins do not count as exercise. Volume is the sum of added weight × reps, so bodyweight sets contribute reps only. Choose a consistent convention for dumbbell weight and reps per side.
 
-## Put it on your phone for $0
+## GitHub Pages and automatic updates
 
-**Recommended option — Cloudflare Pages Free with GitHub integration**
+Open [IronLedger](https://luis-sierra-muntane.github.io/IronLedger/) on your phone. Use it in a browser or install it on your home screen. Each device keeps a separate log. To move records from a local preview, export them in the preview and restore the file in the app you plan to use.
 
-The repository contains only the app, documentation and tests. Each installation has a separate local log. The app sends no training data to the host. Anyone visiting the URL can inspect the frontend files. Use a dedicated project URL and the free subdomain.
+The [Pages workflow](.github/workflows/pages.yml) runs on each push to `main`. It checks the JavaScript, runs the tests and publishes only `dist/` when they pass. GitHub Pages uses GitHub Actions as the publishing source. No additional server or paid service is needed.
 
-1. In Cloudflare, open **Workers & Pages → Create application → Pages** and choose the option to import an existing Git repository. Grant access to just IronLedger. [Connect GitHub](https://developers.cloudflare.com/pages/get-started/git-integration/)
-2. Select `main`, framework preset **None**, build command `exit 0`, output directory `dist`. Leave the root directory at the repository root. No secrets, environment variables or Functions are needed. [Static HTML setup](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
-3. Deploy, then open the production `https://<project>.pages.dev/` address on your phone. Keep that URL stable. Use the Free plan, with no paid domain or add-ons. Static asset requests are free and unlimited. The Free plan allows 500 builds per month. [Pricing](https://developers.cloudflare.com/pages/functions/pricing/) · [Limits](https://developers.cloudflare.com/pages/platform/limits/)
+The app checks for updates on launch and when returning to it online after 15 minutes. It downloads a release before switching the offline cache. An idle Today screen can refresh automatically. An active workout or open form stays in place. Reopen the app to pick up the latest version if needed.
 
-**Alternative — manual upload**. In [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), upload the contents of `dist/` as a folder or ZIP with `index.html` at the root. This avoids connecting GitHub but needs a new upload for every release. Switching a Direct Upload project to Git integration later requires a new project.
-
-**Alternative — GitHub Pages**. On GitHub Free this requires a public source repository. If you choose that option, push the static directory to a dedicated branch with `git subtree push --prefix dist origin gh-pages`, then select **Settings → Pages → Deploy from a branch → gh-pages → /(root)**. Repeat the subtree push after updates. Project sites on the same host share a browser storage origin, so use only if you trust all sites on that host. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The app sends no workout data to GitHub. Other pages on the same `luis-sierra-muntane.github.io` host share a browser storage origin. Only host trusted code there.
 
 ## Install before you start logging
 
@@ -52,7 +50,7 @@ node --test tests/*.test.js
 
 Open [the local preview](http://127.0.0.1:8080/). A local address works only on that computer. Use HTTPS for a phone installation. Opening the HTML file directly will not load the app modules.
 
-The production assets are tracked directly in `dist/`. When changing assets, update the file list and bump the cache version in `dist/sw.js`. Close all old tabs and reopen to activate a new version. For development, use a fresh port such as `node serve.js 8081` to test an uncached first load.
+The production assets are tracked directly in `dist/`. Keep the offline file list in `dist/sw.js` current when adding or removing assets. The deployment stamps a unique cache version into the published service worker using the Git commit ID. For development, use a fresh port such as `node serve.js 8081` to test an uncached first load.
 
 ## Assets
 

@@ -107,7 +107,7 @@ function lifts(state) {
     const sets = exercises.flatMap(ex => ex.sets)
     const weight = Math.max(...sets.map(s => s.weight))
     const { volume, reps } = totals({ exercises })
-    sessions.push({ ...log, sets, weight, volume, most: Math.max(...sets.map(s => s.reps)) })
+    sessions.push({ ...log, sets, weight, volume, setCount: sets.length })
     const day = daily.get(log.date) || { date: log.date, weight: 0, volume: 0, reps: 0 }
     day.weight = Math.max(day.weight, weight)
     day.volume += volume
@@ -118,14 +118,15 @@ function lifts(state) {
   const unit = state.unit
   const record = (field, symbol, label, suffix) => {
     const best = sessions.reduce((a, b) => a[field] >= b[field] ? a : b)
-    return [symbol, label, fmt(best[field]) + ' ' + suffix, date(best.date, true)]
+    const labelUnit = suffix === 'sets' && best[field] === 1 ? 'set' : suffix
+    return [symbol, label, fmt(best[field]) + ' ' + labelUnit, date(best.date, true)]
   }
   return `<div class="pg-grid"><section class="panel pg-main">${select}
     ${switcher('metric', { weight: 'Top weight', volume: 'Daily volume', reps: 'Daily reps' })}
     ${readout(points, view.metric === 'reps' ? 'reps' : unit)}${line(points)}</section>
     ${summary('Personal records', [
       record('weight', 'trophy', 'Heaviest lift', unit),
-      record('most', 'trending', 'Most reps in a set', 'reps'),
+      record('setCount', 'layers', 'Most sets in a workout', 'sets'),
       record('volume', 'dumbbell', 'Highest session volume', unit)
     ])}</div>
     <section class="panel pg-log"><h2>Set history</h2>${sessions.map(s =>
