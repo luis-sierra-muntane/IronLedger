@@ -2,7 +2,7 @@ import { today, uid, previous, totals } from './data.js'
 import { icon, esc, button, tool, number, duration, clock } from './ui.js'
 
 const exercises=[
-  'Back Squat','Bench Press','Deadlift','Dumbbell Curl','Dumbbell Row','Front Squat','Hammer Curl','Hip Thrust','Incline Bench Press','Incline Dumbbell Press','Lat Pulldown','Lateral Raise','Leg Curl','Leg Extension','Leg Press','Lunge','Overhead Press','Pull-Up','Push-Up','Romanian Deadlift','Seated Cable Row','Shoulder Press','Triceps Pushdown',
+  'Back Squat','Bench Press','Deadlift','Dumbbell Curl','Dumbbell Row','Front Squat','Hammer Curl','Hip Thrust','Incline Bench Press','Incline Dumbbell Press','Lat Pulldown','Lateral Raise','Leg Curl','Leg Extension','Leg Press','Lunge','Overhead Press','Pull-ups','Push-Up','Romanian Deadlift','Seated Cable Row','Shoulder Press','Triceps Pushdown',
   'Barbell Curl','Barbell Row','Bulgarian Split Squat','Cable Fly','Cable Row','Calf Raise','Chest Press','Chin-Up','Crunch','Dip','Dumbbell Bench Press','Dumbbell Fly','Face Pull','Goblet Squat','Hack Squat','Hanging Leg Raise','Hip Abduction','Kettlebell Swing','Pec Deck','Rear Delt Fly','Seated Calf Raise','Shrug','Skull Crusher','Split Squat','Squat','Sumo Deadlift','Triceps Extension'
 ]
 function library(state) {

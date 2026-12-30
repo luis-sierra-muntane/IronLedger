@@ -18,7 +18,7 @@ Weeks start on Monday. Multiple sessions on a day count as one active day. Weigh
 
 **Recommended option — Cloudflare Pages Free with GitHub integration**
 
-This keeps the GitHub repository private. The deployed app is publicly accessible, and each installation has a separate local log. The app sends no training data to the host. Anyone visiting the URL can inspect the frontend files. Use a dedicated project URL and the free subdomain.
+The repository contains only the app, documentation and tests. Each installation has a separate local log. The app sends no training data to the host. Anyone visiting the URL can inspect the frontend files. Use a dedicated project URL and the free subdomain.
 
 1. In Cloudflare, open **Workers & Pages → Create application → Pages** and choose the option to import an existing Git repository. Grant access to just IronLedger. [Connect GitHub](https://developers.cloudflare.com/pages/get-started/git-integration/)
 2. Select `main`, framework preset **None**, build command `exit 0`, output directory `dist`. Leave the root directory at the repository root. No secrets, environment variables or Functions are needed. [Static HTML setup](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)

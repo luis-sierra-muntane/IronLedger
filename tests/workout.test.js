@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { fresh, parseBackup, totals, today } from '../dist/data.js'
 import { newDraft, validSet, finishDraft, copySet, workout } from '../dist/workout.js'
-import { home, history } from '../dist/home.js'
+import { home, history, starters } from '../dist/home.js'
 import { progress } from '../dist/progress.js'
 
 const info = { name: 'Leg day', minutes: 21, date: today(), notes: 'OK' }
@@ -61,4 +61,16 @@ test('custom names display as text on the dashboard, training, history and progr
     assert.ok(!html.includes(name))
     assert.ok(html.includes('&lt;img'))
   }
+})
+
+test('Pull Day follows the chosen order and reuses earlier Pull-Up logs', () => {
+  const items = starters.find(r => r.id === 'pull').exercises
+  assert.deepEqual(items, ['Pull-ups','Seated Cable Row','Lat Pulldown','Face Pull','Dumbbell Curl'])
+  const state = fresh()
+  const old = finishDraft(example(), info)
+  old.exercises[0].name = 'Pull-Up'
+  state.workouts.push(old)
+  const draft = newDraft(parseBackup(JSON.stringify(state)), {items})
+  assert.deepEqual(draft.exercises.map(e => e.name), items)
+  assert.deepEqual(draft.exercises[0].sets[0], {weight:'52.5', reps:'8', done:false})
 })

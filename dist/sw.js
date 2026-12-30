@@ -1,6 +1,6 @@
 // Bump when shipping new assets. New versions replace this one after existing tabs close.
 const prefix = 'ironledger-' + self.registration.scope + '-'
-const version = prefix + '2'
+const version = prefix + '3'
 const assets = [
   './', './index.html', './manifest.webmanifest', './style.css', './progress.css',
   './app.js', './ui.js', './data.js', './home.js', './workout.js', './forms.js', './progress.js',

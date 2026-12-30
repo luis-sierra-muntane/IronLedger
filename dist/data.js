@@ -132,10 +132,16 @@ function session(entry) {
   }
 }
 
+// Keep logs from the original Pull-Up label connected to the renamed exercise.
+function exerciseName(value) {
+  const name = string(value, 'exercise names')
+  return name === 'Pull-Up' ? 'Pull-ups' : name
+}
+
 function exercises(items, draft = false) {
   return list(items, 'exercises', draft).map(item => {
     object(item, 'exercise entries')
-    const name = string(item.name, 'exercise names')
+    const name = exerciseName(item.name)
     const sets = list(item.sets, 'sets', draft).map(set => {
       object(set, 'set entries')
       if (!draft) return { weight: mass(set.weight), reps: reps(set.reps) }
@@ -202,7 +208,7 @@ export function parseBackup(text) {
     weights,
     routines: collection(data.routines, 'routines', item => ({
       id: id(item.id), name: string(item.name, 'routine names'),
-      exercises: list(item.exercises, 'routine exercises').map(n => string(n, 'exercise names'))
+      exercises: list(item.exercises, 'routine exercises').map(exerciseName)
     })),
     draft: parseDraft(data.draft)
   }

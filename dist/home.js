@@ -4,7 +4,7 @@ import { spark } from './progress.js'
 
 const starters=[
   {id:'push',name:'Push Day',exercises:['Bench Press','Incline Dumbbell Press','Shoulder Press','Lateral Raise','Triceps Pushdown']},
-  {id:'pull',name:'Pull Day',exercises:['Pull-Up','Barbell Row','Lat Pulldown','Face Pull','Dumbbell Curl']},
+  {id:'pull',name:'Pull Day',exercises:['Pull-ups','Seated Cable Row','Lat Pulldown','Face Pull','Dumbbell Curl']},
   {id:'legs',name:'Leg Day',exercises:['Back Squat','Romanian Deadlift','Leg Press','Leg Curl','Calf Raise']}
 ]
 
